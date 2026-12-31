@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Year from "./Year";
 export default function Footer(){
   return <footer className="bg-neutral text-neutral-content mt-auto">
     <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
@@ -9,6 +10,6 @@ export default function Footer(){
       <div><h3 className="font-bold mb-3">Contact & Visit</h3><address className="not-italic text-sm space-y-2 opacity-90"><p>12 Rosewater Lane, Gulshan<br/>Dhaka 1212, Bangladesh</p><p>hello@salonbook.example<br/>+880 1700-000000</p></address></div>
       <div><h3 className="font-bold mb-3">Opening Hours</h3><ul className="text-sm space-y-2 opacity-90"><li className="flex justify-between gap-4"><span>Sun – Thu</span><span>9:00 AM – 8:00 PM</span></li><li className="flex justify-between gap-4"><span>Friday</span><span>3:00 PM – 8:00 PM</span></li><li className="flex justify-between gap-4"><span>Saturday</span><span>9:00 AM – 9:00 PM</span></li></ul></div>
     </div>
-    <div className="border-t border-white/10 py-4 text-center text-xs opacity-70">© {new Date().getFullYear()} SalonBook. All rights reserved.</div>
+    <div className="border-t border-white/10 py-4 text-center text-xs opacity-70">© <Year/> SalonBook. All rights reserved.</div>
   </footer>;
 }
