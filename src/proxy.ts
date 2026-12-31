@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 // role/blocked enforcement happens in the client guards (which read the
 // authoritative BetterAuth session) plus the Express API authorization.
 export function proxy(request: NextRequest) {
+  // Never guard BetterAuth endpoints (not in the matcher below, belt-and-braces).
+  if (request.nextUrl.pathname.startsWith("/api/auth/")) return NextResponse.next();
   const has = ["better-auth.session_token","__Secure-better-auth.session_token"].some(n=>request.cookies.has(n));
   if (!has) {
     const url = new URL("/signin", request.url);
