@@ -10,7 +10,9 @@ export default function AdminOverview(){
   const [data,setData]=useState<any>(null); const [loading,setLoading]=useState(true);
   useEffect(()=>{ if(!email) return; (async()=>{
     const [appts, svcs, users, txns, stats] = await Promise.all([getAllAppointments(email), getServices({email}), getUsers(email), getTransactions(email), getAdminStats(email)]);
-    const revenue = stats?.revenue ?? txns.reduce((s,t)=>s+(t.amount||t.price||0),0) || appts.filter(a=>a.paymentStatus==="paid").reduce((s,a)=>s+appointmentPrice(a),0);
+    const txnRevenue = txns.reduce((s,t)=>s+(t.amount||t.price||0),0);
+    const paidRevenue = appts.filter(a=>a.paymentStatus==="paid").reduce((s,a)=>s+appointmentPrice(a),0);
+    const revenue = stats?.revenue ?? (txnRevenue || paidRevenue);
     setData({ services: stats?.totalServices ?? svcs.services.length, appointments: stats?.totalAppointments ?? appts.length, pending: stats?.pendingAppointments ?? appts.filter(a=>a.status==="pending").length, confirmed: stats?.confirmedAppointments ?? appts.filter(a=>a.status==="confirmed").length, users: stats?.totalUsers ?? users.length, revenue });
     setLoading(false);
   })(); },[email]);

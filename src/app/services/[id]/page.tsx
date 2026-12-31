@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import toast from "react-hot-toast";
 import { getService, createAppointment } from "@/lib/api";
 import type { Service } from "@/lib/types";
@@ -18,7 +19,7 @@ function DetailsInner(){
   const [loading,setLoading]=useState(true);
   const [notFound,setNotFound]=useState(false);
   const [date,setDate]=useState("");
-  const [time,setTime]=useState(TIME_SLOTS[0]);
+  const [time,setTime]=useState<string>(TIME_SLOTS[0]);
   const [message,setMessage]=useState("");
   const [submitting,setSubmitting]=useState(false);
 
@@ -48,7 +49,7 @@ function DetailsInner(){
     finally{ setSubmitting(false); }
   }
   if(loading) return <PageSkeleton/>;
-  if(notFound || !service) return <main className="mx-auto max-w-2xl px-6 py-20 text-center"><h1 className="font-display text-4xl">Service not found</h1><p className="mt-3 opacity-80">This service doesn't exist or may have been removed.</p><a href="/services" className="btn btn-primary mt-6">Browse services</a></main>;
+  if(notFound || !service) return <main className="mx-auto max-w-2xl px-6 py-20 text-center"><h1 className="font-display text-4xl">Service not found</h1><p className="mt-3 opacity-80">This service does not exist or may have been removed.</p><Link href="/services" className="btn btn-primary mt-6">Browse services</Link></main>;
   const isAdmin = user?.role==="admin";
   return <main className="mx-auto w-full max-w-7xl px-6 py-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
     <div>

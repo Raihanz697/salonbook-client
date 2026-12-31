@@ -13,7 +13,7 @@ export default function CustomerOverview(){
   useEffect(()=>{ if(!email) return; getMyAppointments(email).then(setList).finally(()=>setLoading(false)); },[email]);
   const total=list.length, upcoming=list.filter(a=>a.status==="pending"||a.status==="confirmed").length, paid=list.filter(a=>a.paymentStatus==="paid"||a.payment==="paid").length, spent=list.filter(a=>a.paymentStatus==="paid").reduce((s,a)=>s+appointmentPrice(a),0);
   return <>
-    <h1 className="font-display text-3xl">Customer Overview</h1><p className="opacity-80 mt-1">Here's your SalonBook activity at a glance.</p>
+    <h1 className="font-display text-3xl">Customer Overview</h1><p className="opacity-80 mt-1">Here is your SalonBook activity at a glance.</p>
     {loading?<div className="mt-6"><TableSkeleton/></div>:<>
     <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><StatCard label="Total appointments" value={total}/><StatCard label="Upcoming" value={upcoming}/><StatCard label="Paid appointments" value={paid}/><StatCard label="Total spent" value={`$${spent}`}/></div>
     <section className="mt-8 card bg-base-100 border border-base-300 shadow-sm"><div className="card-body">

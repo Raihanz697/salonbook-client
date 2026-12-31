@@ -27,7 +27,7 @@ export default function ProfileForm(){
       <label className="block"><span className="label-text font-semibold">Name</span><input value={name} onChange={e=>setName(e.target.value)} required className="input input-bordered w-full mt-1"/></label>
       <label className="block"><span className="label-text font-semibold">Phone</span><input value={phone} onChange={e=>setPhone(e.target.value)} className="input input-bordered w-full mt-1" placeholder="+880 …"/></label>
       <label className="block"><span className="label-text font-semibold">Profile image URL</span><input value={imageUrl} onChange={e=>setImageUrl(e.target.value)} className="input input-bordered w-full mt-1" placeholder="https://…"/></label>
-      <label className="block"><span className="label-text font-semibold">Or upload via ImgBB</span><input type="file" accept="image/*" onChange={e=>setFile(e.files?.[0]||null)} className="file-input file-input-bordered w-full mt-1"/></label>
+      <label className="block"><span className="label-text font-semibold">Or upload via ImgBB</span><input type="file" accept="image/*" onChange={e=>setFile(e.target.files?.[0]||null)} className="file-input file-input-bordered w-full mt-1"/></label>
       <button disabled={busy} className="btn btn-primary">{busy?<span className="loading loading-spinner loading-sm"/>:"Save Changes"}</button>
     </form>
   </div></section>;
