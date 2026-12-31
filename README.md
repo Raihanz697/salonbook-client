@@ -5,6 +5,7 @@ A responsive **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + DaisyUI*
 ## Features
 
 - **Public:** Home (hero, ≥6 featured services, clickable categories, Why-choose/testimonials), Browse Services (`/services` — search by name, category filter, price sort Low→High / High→Low), Footer with contact, address, opening hours and socials.
+
 - **Auth:** Sign In / Sign Up with password rules (min 6 chars, ≥1 uppercase, ≥1 lowercase), profile-image upload via **ImgBB** (or URL), Google OAuth, role-based redirect. All feedback via `react-hot-toast` (no `alert()`).
 - **Protected routes:** `/services/[id]` and `/dashboard/*` are guarded by Next 16 `proxy.ts` (session-cookie check) **and** client `RoleGuard`s: customers cannot open `/dashboard/admin/*`, admins cannot open `/dashboard/customer/*`, blocked users (`isBlocked`) are denied everywhere.
 - **Service details & booking:** full info + booking form (date, predefined time slots, optional message). Only customers can book; admins see a notice. Invalid IDs show a graceful “not found” state.
