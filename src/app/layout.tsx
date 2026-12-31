@@ -9,5 +9,5 @@ const manrope = Manrope({ variable:"--font-manrope", subsets:["latin"] });
 export const metadata: Metadata = { title:"SalonBook — Salon Appointment Booking", description:"Book hair, skin, nail and bridal salon services online." };
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en" data-theme="salon" className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}>
-    <body className="min-h-full flex flex-col bg-base-100 text-base-content"><Providers><Navbar/><div className="flex-1 flex flex-col">{children}</div><Footer/></Providers></body></html>;
+    <body className="min-h-full flex flex-col bg-base-100 text-base-content"><Providers><a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] btn btn-secondary btn-sm">Skip to main content</a><Navbar/><div id="main-content" className="flex-1 flex flex-col">{children}</div><Footer/></Providers></body></html>;
 }
